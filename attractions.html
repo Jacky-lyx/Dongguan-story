@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东莞风景名胜 - 东莞故事</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#E63946',
+                        secondary: '#1D3557',
+                        accent: '#457B9D',
+                        light: '#F1FAEE',
+                        dark: '#1D3557'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            }
+            .transition-custom {
+                transition: all 0.3s ease;
+            }
+            .img-zoom {
+                overflow: hidden;
+            }
+            .img-zoom img {
+                transition: transform 0.5s ease;
+            }
+            .img-zoom:hover img {
+                transform: scale(1.05);
+            }
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 bg-dark/90 text-white transition-custom">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="text-2xl font-bold flex items-center">
+                    <i class="fa fa-map-marker mr-2 text-primary"></i>
+                    <span>东莞故事</span>
+                </a>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="hover:text-primary transition-custom font-medium">首页</a>
+                    <a href="history.html" class="hover:text-primary transition-custom font-medium">历史文化</a>
+                    <a href="attractions.html" class="hover:text-primary transition-custom font-medium border-b-2 border-primary">风景名胜</a>
+                </nav>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menu-toggle" class="md:hidden text-xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- 移动端导航菜单 -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-2">
+                <div class="flex flex-col space-y-3">
+                    <a href="index.html" class="hover:text-primary transition-custom py-1 pl-2">首页</a>
+                    <a href="history.html" class="hover:text-primary transition-custom py-1 pl-2">历史文化</a>
+                    <a href="attractions.html" class="hover:text-primary transition-custom py-1 border-l-4 border-primary pl-2">风景名胜</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 页面标题 -->
+    <section class="relative py-24 bg-secondary">
+        <div class="absolute inset-0 opacity-20">
+            <!-- 1. 页面顶部大标题背景图 -->
+            <img src="images/dg view.jpg" alt="东莞风景名胜" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h1 class="text-[clamp(2rem,5vw,3rem)] font-bold text-white mb-4 text-shadow">东莞风景名胜</h1>
+            <p class="text-white/90 max-w-2xl mx-auto">
+                山水风光与人文景观交相辉映，展现东莞的自然与人文之美
+            </p>
+        </div>
+    </section>
+
+    <!-- 景点概览 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-6">山水之城</h2>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        东莞虽然是制造业名城，但同时也拥有丰富的自然景观和人文景观。
+                        这里有山有水，有城有乡，自然与人文交相辉映，形成了独特的城市风貌。
+                    </p>
+                    <p class="text-gray-700 mb-8 leading-relaxed">
+                        从繁华都市到宁静乡村，从山川湖泊到历史古迹，东莞的每一处风景都
+                        诉说着这座城市的故事，等待着人们去发现和探索。
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center bg-light px-4 py-2 rounded-lg">
+                            <i class="fa fa-tree text-primary mr-3 text-xl"></i>
+                            <span>自然景区</span>
+                        </div>
+                        <div class="flex items-center bg-light px-4 py-2 rounded-lg">
+                            <i class="fa fa-university text-primary mr-3 text-xl"></i>
+                            <span>历史古迹</span>
+                        </div>
+                        <div class="flex items-center bg-light px-4 py-2 rounded-lg">
+                            <i class="fa fa-leaf text-primary mr-3 text-xl"></i>
+                            <span>湿地公园</span>
+                        </div>
+                        <div class="flex items-center bg-light px-4 py-2 rounded-lg">
+                            <i class="fa fa-building text-primary mr-3 text-xl"></i>
+                            <span>现代景观</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="img-zoom rounded-xl overflow-hidden shadow-lg">
+                    <!-- 2. 东莞风光主图 -->
+                    <img src="images/dongguan.jpg" alt="东莞风光" class="w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要景点 -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">主要景点</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    东莞最具代表性的风景名胜，不容错过
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 景点1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-custom flex flex-col h-full">
+                    <div class="img-zoom h-56">
+                        <!-- 3. 松山湖景点图片 -->
+                        <img src="images/VCG03.jpg" alt="松山湖" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-xl font-bold mb-3">松山湖</h3>
+                        <p class="text-gray-700 mb-4">
+                            松山湖是东莞著名的生态旅游区，湖面开阔，四周绿树成荫，
+                            是市民休闲度假的好去处。园区内有滨湖木栈道、松湖花海、
+                            月荷湖等景点，环境优美，空气清新。
+                        </p>
+                        <div class="flex items-center text-gray-500 text-sm">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>松山湖高新技术产业开发区</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-custom flex flex-col h-full">
+                    <div class="img-zoom h-56">
+                        <!-- 4. 观音山景点图片 -->
+                        <img src="images/guanyingshan.webp" alt="观音山" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-xl font-bold mb-3">观音山国家森林公园</h3>
+                        <p class="text-gray-700 mb-4">
+                            观音山是国家级森林公园，以其秀丽的自然景观和深厚的文化底蕴
+                            吸引着众多游客。山上有高达33米的花岗岩观音像，是公园的标志性景观。
+                        </p>
+                        <div class="flex items-center text-gray-500 text-sm">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>樟木头镇</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-custom flex flex-col h-full">
+                    <div class="img-zoom h-56">
+                        <!-- 5. 虎门大桥景点图片 -->
+                        <img src="images/daqiao.jpg" alt="虎门大桥" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-xl font-bold mb-3">虎门大桥与威远炮台</h3>
+                        <p class="text-gray-700 mb-4">
+                            虎门大桥是中国第一座大型悬索桥，横跨珠江口，气势恢宏。
+                            附近的威远炮台是鸦片战争的重要遗址，见证了中国人民反抗外来侵略的历史。
+                        </p>
+                        <div class="flex items-center text-gray-500 text-sm">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>虎门镇</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点4 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-custom flex flex-col h-full">
+                    <div class="img-zoom h-56">
+                        <!-- 6. 可园景点图片 -->
+                        <img src="images/keyuan.jpg" alt="可园" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-xl font-bold mb-3">可园</h3>
+                        <p class="text-gray-700 mb-4">
+                            可园是岭南四大名园之一，始建于清代，是岭南园林艺术的代表作。
+                            园内建筑布局精巧，亭台楼阁错落有致，体现了岭南园林的独特风格。
+                        </p>
+                        <div class="flex items-center text-gray-500 text-sm">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>莞城区</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点5 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-custom flex flex-col h-full">
+                    <div class="img-zoom h-56">
+                        <!-- 7. 银瓶山景点图片 -->
+                        <img src="images/VCG07.jpg" alt="银瓶山" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-xl font-bold mb-3">银瓶山森林公园</h3>
+                        <p class="text-gray-700 mb-4">
+                            银瓶山是东莞的最高峰，海拔898米，因山体似银瓶而得名。
+                            公园内森林茂密，溪水潺潺，是登山健身、亲近自然的理想去处。
+                        </p>
+                        <div class="flex items-center text-gray-500 text-sm">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>谢岗镇</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点6 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-custom flex flex-col h-full">
+                    <div class="img-zoom h-56">
+                        <!-- 8. 南社古村景点图片 -->
+                        <img src="images/VCG08.jpg" alt="南社古村" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-xl font-bold mb-3">南社古村落</h3>
+                        <p class="text-gray-700 mb-4">
+                            南社古村落是岭南地区保存最完整的明清古村落之一，
+                            村内有大量古建筑和历史遗迹，展现了岭南传统村落的风貌和文化。
+                        </p>
+                        <div class="flex items-center text-gray-500 text-sm">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>茶山镇</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- 景点地图 -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">景点分布</h2>
+            <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+            <p class="text-gray-600 max-w-2xl mx-auto">
+                东莞主要景点分布地图
+            </p>
+        </div>
+        
+        <!-- 在线地图容器 -->
+        <div class="bg-gray-100 rounded-xl overflow-hidden shadow-md h-[500px] relative">
+            <div id="mapContainer" class="w-full h-full"></div>
+        </div>
+    </div>
+</section>
+
+<!-- 引入 Leaflet 库（开源地图库） -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<script>
+    // 初始化地图
+    const map = L.map('mapContainer').setView([22.931587, 113.757214], 11); // 东莞经纬度，缩放级别11
+
+    // 加载 OpenStreetMap 图层（免费开源地图瓦片）
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+    }).addTo(map);
+
+    // 定义景点坐标（与之前保持一致）
+    const attractions = [
+        { name: "松山湖", point: [22.938611, 113.829444] },
+        { name: "观音山国家森林公园", point: [22.795, 114.116389] },
+        { name: "虎门大桥与威远炮台", point: [22.819722, 113.643611] },
+        { name: "可园", point: [22.9125, 113.740833] },
+        { name: "银瓶山森林公园", point: [22.955833, 114.1275] },
+        { name: "南社古村落", point: [22.963611, 113.901389] }
+    ];
+
+    // 添加标记点和弹窗
+    attractions.forEach(attr => {
+        const marker = L.marker(attr.point).addTo(map);
+        marker.bindPopup(`<b>${attr.name}</b>`); // 点击标记显示景点名称
+    });
+
+    // 添加缩放控件（默认在左上角）
+    L.control.zoom({
+        position: 'topright' // 放在右上角，与原设计一致
+    }).addTo(map);
+</script>
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fa fa-map-marker mr-2 text-primary"></i> 东莞故事
+                    </h3>
+                    <p class="text-gray-400">
+                        讲述东莞的历史文化与自然风光，
+                        展现这座城市的独特魅力。
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary transition-custom">首页</a></li>
+                        <li><a href="history.html" class="text-gray-400 hover:text-primary transition-custom">历史文化</a></li>
+                        <li><a href="attractions.html" class="text-gray-400 hover:text-primary transition-custom">风景名胜</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-6 text-center text-gray-500 text-sm">
+                <p>&copy; 2025 东莞故事 - 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow-md');
+                navbar.classList.remove('py-3');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2', 'shadow-md');
+            }
+        });
+        
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+    

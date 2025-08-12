@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东莞历史文化 - 东莞故事</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#E63946',
+                        secondary: '#1D3557',
+                        accent: '#457B9D',
+                        light: '#F1FAEE',
+                        dark: '#1D3557'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            }
+            .transition-custom {
+                transition: all 0.3s ease;
+            }
+            .timeline-item:not(:last-child)::after {
+                content: '';
+                position: absolute;
+                left: 15px;
+                top: 40px;
+                bottom: -20px;
+                width: 2px;
+                background-color: #E63946;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 bg-dark/90 text-white transition-custom">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="text-2xl font-bold flex items-center">
+                    <i class="fa fa-map-marker mr-2 text-primary"></i>
+                    <span>东莞故事</span>
+                </a>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="hover:text-primary transition-custom font-medium">首页</a>
+                    <a href="history.html" class="hover:text-primary transition-custom font-medium border-b-2 border-primary">历史文化</a>
+                    <a href="attractions.html" class="hover:text-primary transition-custom font-medium">风景名胜</a>
+                </nav>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menu-toggle" class="md:hidden text-xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- 移动端导航菜单 -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-2">
+                <div class="flex flex-col space-y-3">
+                    <a href="index.html" class="hover:text-primary transition-custom py-1 pl-2">首页</a>
+                    <a href="history.html" class="hover:text-primary transition-custom py-1 border-l-4 border-primary pl-2">历史文化</a>
+                    <a href="attractions.html" class="hover:text-primary transition-custom py-1 pl-2">风景名胜</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 页面标题 -->
+    <section class="relative py-24 bg-secondary">
+        <div class="absolute inset-0 opacity-20">
+            <img src="images/VCG06.jpg" alt="东莞历史文化" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h1 class="text-[clamp(2rem,5vw,3rem)] font-bold text-white mb-4 text-shadow">东莞历史文化</h1>
+            <p class="text-white/90 max-w-2xl mx-auto">
+                千年古邑的文化积淀，见证历史的变迁与传承
+            </p>
+        </div>
+    </section>
+
+    <!-- 历史概述 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-6">历史沿革</h2>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        东莞历史源远流长，早在新石器时代就有人类在此繁衍生息。春秋战国时期属百越之地，
+                        秦始皇统一中国后，东莞属南海郡番禺县。东晋咸和六年（公元331年），东莞地区开始设置行政区划，
+                        名为宝安县，这是东莞建置之始。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        唐朝至德二年（公元757年），宝安县更名为东莞县，此名一直沿用至近代。
+                        明清时期，东莞成为岭南重要的海防要地，也是中西文化交流的前沿。
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        1985年，东莞县改为东莞市（县级），1988年升格为地级市，直属广东省管辖。
+                        经过数十年的发展，东莞从一个农业县迅速崛起为中国重要的制造业基地，
+                        创造了举世瞩目的"东莞奇迹"。
+                    </p>
+                </div>
+                <div class="relative">
+                    <img src="images/VCG10.jpg" alt="东莞历史" class="w-full h-auto rounded-xl shadow-lg">
+                    <div class="absolute -bottom-6 -left-6 bg-primary text-white p-4 rounded-lg shadow-lg hidden md:block">
+                        <div class="text-3xl font-bold">1700+</div>
+                        <div>年建城历史</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 重要历史事件 -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">重要历史事件</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="max-w-3xl mx-auto relative pl-12">
+                <!-- 时间线项目1 -->
+                <div class="timeline-item relative mb-12">
+                    <div class="absolute left-0 -translate-x-[calc(100%+24px)] w-24 font-bold text-right text-primary hidden md:block">
+                        1839年
+                    </div>
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white -translate-x-[calc(50%+12px)]">
+                        <i class="fa fa-history"></i>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-bold mb-3">虎门销烟</h3>
+                        <p class="text-gray-700">
+                            1839年6月，民族英雄林则徐在东莞虎门海滩主持销毁鸦片，历时23天，销毁鸦片近2万箱，
+                            共计237万多斤。虎门销烟是中国近代史上具有重大意义的事件，它揭开了中国人民反抗外来侵略的序幕。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 时间线项目2 -->
+                <div class="timeline-item relative mb-12">
+                    <div class="absolute left-0 -translate-x-[calc(100%+24px)] w-24 font-bold text-right text-primary hidden md:block">
+                        1840年
+                    </div>
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white -translate-x-[calc(50%+12px)]">
+                        <i class="fa fa-flag"></i>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-bold mb-3">鸦片战争爆发</h3>
+                        <p class="text-gray-700">
+                            1840年6月，英国以虎门销烟为借口，发动了侵略中国的鸦片战争。东莞虎门成为战争的前沿阵地，
+                            虎门炮台的将士们进行了英勇抵抗。这场战争是中国近代史的开端，对中国历史产生了深远影响。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 时间线项目3 -->
+                <div class="timeline-item relative mb-12">
+                    <div class="absolute left-0 -translate-x-[calc(100%+24px)] w-24 font-bold text-right text-primary hidden md:block">
+                        1978年
+                    </div>
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white -translate-x-[calc(50%+12px)]">
+                        <i class="fa fa-industry"></i>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-bold mb-3">改革开放起步</h3>
+                        <p class="text-gray-700">
+                            1978年改革开放后，东莞凭借毗邻香港的地理优势和政策支持，率先引进外资，发展加工制造业。
+                            第一家"三来一补"企业太平手袋厂在东莞诞生，开启了东莞工业化进程，也为中国的改革开放提供了宝贵经验。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 时间线项目4 -->
+                <div class="timeline-item relative">
+                    <div class="absolute left-0 -translate-x-[calc(100%+24px)] w-24 font-bold text-right text-primary hidden md:block">
+                        1988年
+                    </div>
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white -translate-x-[calc(50%+12px)]">
+                        <i class="fa fa-building"></i>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-bold mb-3">升格为地级市</h3>
+                        <p class="text-gray-700">
+                            1988年1月，国务院批准东莞升格为地级市，直属广东省管辖，从此东莞进入了快速发展时期。
+                            在接下来的几十年里，东莞经济持续高速增长，迅速从一个农业县发展成为全球知名的制造业基地，
+                            被誉为"世界工厂"。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文化遗产 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">文化遗产</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    东莞拥有丰富的文化遗产，见证了这座城市的历史变迁
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 文化遗产1 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-custom">
+                    <img src="images/keyuan.jpg" alt="可园" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">可园</h3>
+                        <p class="text-gray-700 mb-4">
+                            可园是岭南四大名园之一，始建于清朝道光三十年（1850年），
+                            是岭南园林的代表作。其布局精巧，将住宅、客厅、庭院、花园巧妙结合，
+                            体现了岭南园林的独特风格。
+                        </p>
+                        <span class="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            全国重点文物保护单位
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- 文化遗产2 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-custom">
+                    <img src="images/VCG09.jpg" alt="虎门炮台" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">虎门炮台</h3>
+                        <p class="text-gray-700 mb-4">
+                            虎门炮台是中国近代史上重要的海防要塞，包括威远、镇远、靖远等炮台，
+                            是虎门销烟和鸦片战争的历史见证。炮台建筑宏伟，地势险要，
+                            展现了清代海防建筑的高超水平。
+                        </p>
+                        <span class="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            全国重点文物保护单位
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- 文化遗产3 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-custom">
+                    <img src="images/VCG08.jpg" alt="南社古村落" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">南社古村落</h3>
+                        <p class="text-gray-700 mb-4">
+                            南社古村落始建于宋朝，至今已有800多年历史，是岭南地区保存最完整的古村落之一。
+                            村内保留了大量明清时期的古建筑，包括祠堂、民居、庙宇等，
+                            具有重要的历史和建筑价值。
+                        </p>
+                        <span class="inline-block bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
+                            中国历史文化名村
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- 非物质文化遗产 -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">非物质文化遗产</h2>
+                    <div class="w-20 h-1 bg-primary mx-auto"></div>
+                </div>
+                
+                <!-- 关键修改：用 grid 实现横向排版，适配不同屏幕 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- 非遗1：粤剧 -->
+                    <div class="bg-white p-6 rounded-xl text-center shadow-md hover:shadow-lg transition-custom flex flex-col justify-center">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-music text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">粤剧</h3>
+                        <a href="https://www.bilibili.com/video/BV1wG4y177aa?t=54.5" target="_blank" class="block mb-4">
+                            <div class="relative rounded-lg overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-all duration-300">
+                                <img src="images/yueju.jpg" alt="粤剧表演" class="w-full h-auto object-cover">
+                                <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-80 hover:opacity-100 transition-opacity duration-300">
+                                    <i class="fa fa-play-circle text-white text-5xl transform hover:scale-110 transition-transform duration-300"></i>
+                                </div>
+                            </div>
+                        </a>
+                        <p class="text-gray-700 flex-1">
+                            粤剧是岭南地区最具代表性的戏曲剧种之一，东莞是粤剧的重要发源地之一。
+                            东莞粤剧在长期发展中形成了自己的特色，唱腔委婉动听，表演细腻传神。
+                        </p>
+                    </div>
+                    
+                    <!-- 非遗2：东莞剪纸 -->
+                    <div class="bg-white p-6 rounded-xl text-center shadow-md hover:shadow-lg transition-custom flex flex-col justify-center">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-paint-brush text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">东莞剪纸</h3>
+                        <a href="https://www.bilibili.com/video/BV1xV4y1H7Zp" target="_blank" class="block mb-4">
+                            <div class="relative rounded-lg overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-all duration-300">
+                                <img src="images/jianzhi.webp" alt="东莞剪纸艺术" class="w-full h-auto object-cover">
+                                <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-80 hover:opacity-100 transition-opacity duration-300">
+                                    <i class="fa fa-play-circle text-white text-5xl transform hover:scale-110 transition-transform duration-300"></i>
+                                </div>
+                            </div>
+                        </a>
+                        <p class="text-gray-700 flex-1">
+                            东莞剪纸是岭南民间艺术的重要组成部分，历史悠久，风格独特。
+                            题材多以吉祥图案、民间故事为主，刀法细腻，造型生动，具有浓郁的地方特色。
+                        </p>
+                    </div>
+                    
+                    <!-- 非遗3：龙舟制作技艺 -->
+                    <div class="bg-white p-6 rounded-xl text-center shadow-md hover:shadow-lg transition-custom flex flex-col justify-center">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-cutlery text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">龙舟制作技艺</h3>
+                        <a href="https://www.bilibili.com/video/BV1Zs421M7P2" target="_blank" class="block mb-4">
+                            <div class="relative rounded-lg overflow-hidden shadow-sm cursor-pointer hover:shadow-md transition-all duration-300">
+                                <img src="images/longzhou.webp" alt="龙舟制作技艺" class="w-full h-auto object-cover">
+                                <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-80 hover:opacity-100 transition-opacity duration-300">
+                                    <i class="fa fa-play-circle text-white text-5xl transform hover:scale-110 transition-transform duration-300"></i>
+                                </div>
+                            </div>
+                        </a>
+                        <p class="text-gray-700 flex-1">
+                            东莞龙舟制作技艺有着悠久的历史，龙舟造型精美，工艺复杂，
+                            体现了东莞人民的智慧和技艺。每年端午节，东莞各地都会举行龙舟竞渡活动，
+                            成为当地重要的民俗文化活动。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fa fa-map-marker mr-2 text-primary"></i> 东莞故事
+                    </h3>
+                    <p class="text-gray-400">
+                        讲述东莞的历史文化与自然风光，
+                        展现这座城市的独特魅力。
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary transition-custom">首页</a></li>
+                        <li><a href="history.html" class="text-gray-400 hover:text-primary transition-custom">历史文化</a></li>
+                        <li><a href="attractions.html" class="text-gray-400 hover:text-primary transition-custom">风景名胜</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-6 text-center text-gray-500 text-sm">
+                <p>&copy; 2025 东莞故事 - 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow-md');
+                navbar.classList.remove('py-3');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2', 'shadow-md');
+            }
+        });
+        
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
